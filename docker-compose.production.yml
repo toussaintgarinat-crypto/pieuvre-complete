@@ -15,7 +15,7 @@ services:
     environment:
       POSTGRES_DB: ${DB_NAME:-pieuvre_db}
       POSTGRES_USER: ${DB_USER:-pieuvre_user}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-pieuvre_pass}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD requis}
       PGDATA: /var/lib/postgresql/data/pgdata
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -46,7 +46,7 @@ services:
       DB_PORT: 5432
       DB_NAME: ${DB_NAME:-pieuvre_db}
       DB_USER: ${DB_USER:-pieuvre_user}
-      DB_PASSWORD: ${DB_PASSWORD:-pieuvre_pass}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD requis}
       WEB_URL: ${WEB_URL:-http://localhost:3000}
       # RAG / Embeddings
       EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-openai}
